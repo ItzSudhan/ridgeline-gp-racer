@@ -31,6 +31,7 @@ export function createCallouts(root, driftEl) {
       else if (ev.type === 'drift-break') push('DRIFT LOST · SCRAPE!', 'scrape', 1.0);
       else if (ev.type === 'finish' && ev.id === race.player.id) push(`FINISH! P${race.player.position}`, 'finish', 4);
       else if (ev.type === 'photo-finish') push('PHOTO FINISH!', 'photo', 4);
+      else if (ev.type === 'wrong-way') push('WRONG WAY! · PRESS R TO RESET', 'lost-position', 3);
     }
   }
 

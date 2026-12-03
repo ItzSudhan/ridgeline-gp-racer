@@ -6,7 +6,7 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 export const CAMERA_VIEWS = [
   { name: 'CHASE', back: 7.2, up: 2.6, look: 10, fov: 60 },
   { name: 'HIGH', back: 15, up: 6.5, look: 14, fov: 58 },
-  { name: 'BUMPER', back: -0.4, up: 1.05, look: 30, fov: 70 },
+  { name: 'BUMPER', back: -3.1, up: 0.95, look: 30, fov: 72 },
 ];
 
 export function createChaseCamera(camera) {
@@ -36,12 +36,12 @@ export function createChaseCamera(camera) {
     let d = target - heading;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
-    heading = first ? target : heading + d * Math.min(1, dt * 4.5);
+    heading = first || view === 2 ? target : heading + d * Math.min(1, dt * 4.5);
     const sx = Math.sin(heading);
     const sz = Math.cos(heading);
-    const back = v.back + Math.min(2.5, speed * 0.03);
+    const back = v.back + (view === 2 ? 0 : Math.min(2.5, speed * 0.03));
     const want = new THREE.Vector3(car.x - sx * back, v.up, car.z - sz * back);
-    if (first) pos.copy(want); else pos.lerp(want, Math.min(1, dt * 8));
+    if (first || view === 2) pos.copy(want); else pos.lerp(want, Math.min(1, dt * 8));
     look.set(car.x + Math.sin(car.h) * v.look, view === 2 ? 1.0 : 1.2, car.z + Math.cos(car.h) * v.look);
     first = false;
     shake = Math.max(0, shake - dt * 2.5);

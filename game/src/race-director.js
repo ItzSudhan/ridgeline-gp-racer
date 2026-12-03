@@ -156,6 +156,11 @@ export function stepRace(race, playerControls, dt) {
 
   race.order = computeStandings(race.entries, race.clock);
   if (!player.finished) {
+    // wrong way: moving against the track direction for more than a second
+    const pc = player.car;
+    const along = pc.vx * sp.tx[pc.index] + pc.vz * sp.tz[pc.index];
+    race.wrongWay = along < -3 ? (race.wrongWay ?? 0) + dt : 0;
+    if (race.wrongWay > 1 && race.wrongWay - dt <= 1) emit(race, 'wrong-way');
     race.stats.topSpeed = Math.max(race.stats.topSpeed, player.car.speed);
     if (race.events.some((ev) => ev.type === 'scrape' && ev.id === player.id)) race.stats.scrapes += 1;
   }

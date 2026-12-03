@@ -167,8 +167,18 @@ try {
       console.log(`t+${i + 1}s`, probe);
     }
     await key('KeyD', 'd', 'keyDown');
+    await key('Space', ' ', 'keyDown');
     await wait(600);
+    await key('Space', ' ', 'keyUp');
     await key('KeyD', 'd', 'keyUp');
+    for (const [code, name] of [['KeyC', 'c'], ['KeyC', 'c'], ['KeyR', 'r'], ['Escape', 'Escape'], ['Escape', 'Escape'], ['KeyC', 'c']]) {
+      await key(code, name, 'keyDown');
+      await key(code, name, 'keyUp');
+      await wait(300);
+    }
+    await key('ShiftLeft', 'Shift', 'keyDown');
+    await wait(800);
+    await key('ShiftLeft', 'Shift', 'keyUp');
     const state = await cdp.send('Runtime.evaluate', { expression: 'JSON.stringify(window.__ridgeline())', returnByValue: true });
     console.log('game state after driving:', state.result.value);
     const st = JSON.parse(state.result.value);
