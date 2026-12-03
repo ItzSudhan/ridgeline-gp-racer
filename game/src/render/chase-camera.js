@@ -16,6 +16,7 @@ export function createChaseCamera(camera) {
   let shake = 0;
   let view = 0;
   let first = true;
+  let swingBias = 0;
 
   function cycle() { view = (view + 1) % CAMERA_VIEWS.length; first = true; return CAMERA_VIEWS[view].name; }
   function bump(amount) { shake = Math.min(1, shake + amount); }
@@ -25,8 +26,13 @@ export function createChaseCamera(camera) {
   function update(car, dt, swing = 0) {
     const v = CAMERA_VIEWS[view];
     const speed = Math.hypot(car.vx, car.vz);
-    const travel = speed > 4 ? Math.atan2(car.vx, car.vz) : car.h;
-    let target = car.h + (travel - car.h) * (view === 2 ? 0 : 0.55) + swing;
+    // lean toward the direction of travel to show a slide, but never more than ~24 degrees off
+    // the car's nose, so a spin or a bounce off a wall keeps the car in frame
+    let slide = speed > 4 ? Math.atan2(car.vx, car.vz) - car.h : 0;
+    while (slide > Math.PI) slide -= Math.PI * 2;
+    while (slide < -Math.PI) slide += Math.PI * 2;
+    slide = Math.max(-0.7, Math.min(0.7, slide));
+    let target = car.h + slide * (view === 2 ? 0 : 0.6) + swing + swingBias;
     let d = target - heading;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
@@ -48,5 +54,8 @@ export function createChaseCamera(camera) {
       camera.updateProjectionMatrix();
     }
   }
-  return { update, cycle, bump, snap, get viewName() { return CAMERA_VIEWS[view].name; } };
+  /** Swings the chase view round the car by an angle (radians), for a three-quarter view. */
+  function setSwing(a) { swingBias = a; }
+
+  return { update, cycle, bump, snap, setSwing, get viewName() { return CAMERA_VIEWS[view].name; } };
 }

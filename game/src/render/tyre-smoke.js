@@ -30,7 +30,8 @@ export function createTyreSmoke(scene, tint = 0xf0f0f0) {
     p.sprite.visible = true;
   }
 
-  function update(dt) {
+  /** Ages the puffs; puffs close to the camera thin out so the smoke never blinds the chase view. */
+  function update(dt, camera) {
     for (const p of puffs) {
       if (p.life <= 0) continue;
       p.life -= dt;
@@ -41,7 +42,8 @@ export function createTyreSmoke(scene, tint = 0xf0f0f0) {
       p.sprite.position.z += p.vz * dt;
       const s = p.size * (1 + k * 3.2);
       p.sprite.scale.set(s, s, 1);
-      p.sprite.material.opacity = 0.8 * (1 - k * k);
+      const near = camera ? Math.min(1, Math.max(0, (p.sprite.position.distanceTo(camera.position) - 5) / 9)) : 1;
+      p.sprite.material.opacity = 0.8 * (1 - k * k) * near;
     }
   }
   return { emit, update };

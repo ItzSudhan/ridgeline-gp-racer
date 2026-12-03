@@ -15,7 +15,7 @@ import { createChaseCamera } from './chase-camera.js';
 import { carById } from '../car-catalog.js';
 import { ghostPose } from '../ghost.js';
 
-const MODEL_SCALE = 1.12;
+const MODEL_SCALE = 1.22;
 
 export function createWorldView(renderer, camera, race) {
   const track = race.track;
@@ -94,7 +94,7 @@ export function createWorldView(renderer, camera, race) {
   /** Poses everything for this step without drawing (staged shots run many of these, then draw once). */
   function advance(events, dt, playerControls, opts = {}) {
     if (events) applyEffects(events, dt);
-    smoke.update(dt);
+    smoke.update(dt, camera);
     sparks.update(dt);
     for (const e of race.entries) {
       const braking = e.isPlayer && !e.autopilot ? playerControls.brake > 0 : Boolean(e.controls && e.controls.brake > 0);

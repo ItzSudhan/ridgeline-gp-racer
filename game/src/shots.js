@@ -56,12 +56,16 @@ function cover(ctx, seed) {
   rival.dist = player.dist + ahead;
   if (gapBack) { place(sp, gapBack.car, player.car.s - 22, player.car.lateral, player.car.speed * 0.98); gapBack.dist = player.dist - 22; }
   rival.lastS = rival.car.s;
+  // the rival holds its new line through the corner instead of swerving back across
+  rival.brain.wobble = rival.car.lateral - rival.driver.line;
+  rival.brain.sideTimer = 0;
   if (gapBack) gapBack.lastS = gapBack.car.s;
   // the moved cars share the player's timing history, so the tower's gaps stay true to their new places
   rival.markers = player.markers.slice();
   if (gapBack) gapBack.markers = player.markers.slice(0, Math.max(0, player.markers.length - 1));
   // turn in with the handbrake: the drift that follows is the player's own physics
   player.autopilot = false;
+  session.world.chase.setSwing(Number(params.get('swing') ?? 0));
   const steps = Number(params.get('steps') ?? 60);
   const hbFrom = Number(params.get('hb0') ?? 10);
   const hbTo = Number(params.get('hb1') ?? 22);
