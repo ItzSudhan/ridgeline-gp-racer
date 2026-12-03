@@ -105,10 +105,54 @@ try {
   }
 
   async function key(code, keyName, type) {
-    await cdp.send('Input.dispatchKeyEvent', { type, code, key: keyName, windowsVirtualKeyCode: { Enter: 13, KeyW: 87, KeyD: 68, Space: 32, ShiftLeft: 16 }[code] ?? 0 });
+    await cdp.send('Input.dispatchKeyEvent', { type, code, key: keyName, windowsVirtualKeyCode: { Enter: 13, KeyW: 87, KeyD: 68, Space: 32, ShiftLeft: 16, Tab: 9, Digit2: 50, ArrowRight: 39 }[code] ?? 0 });
   }
 
-  if (argv.includes('--play')) {
+  const press = async (code, keyName) => { await key(code, keyName, 'keyDown'); await key(code, keyName, 'keyUp'); await wait(250); };
+  const probe = async () => JSON.parse((await cdp.send('Runtime.evaluate', { expression: 'JSON.stringify(window.__ridgeline())', returnByValue: true })).result.value);
+  async function waitScreen(screen, ms) {
+    return until(async () => (await probe()).screen === screen, ms, `screen ${screen}`);
+  }
+
+  if (argv.includes('--flow')) {
+    // the full cup on autopilot at 20x speed: race, results, standings, garage pick, three rounds, then a time trial
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/index.html?seed=9&speed=20&auto=1` });
+    await wait(2500);
+    const cup = !argv.includes('--trial-only');
+    if (cup) {
+    await press('Tab', 'Tab');
+    await press('Tab', 'Tab');
+    await press('Enter', 'Enter');
+    }
+    for (let round = 1; cup && round <= 3; round++) {
+      await waitScreen('champ-result', 90000);
+      console.log(`round ${round}: result card shown`);
+      await press('Enter', 'Enter');
+      if (round < 3) {
+        await waitScreen('champ-standings', 5000);
+        await press('Enter', 'Enter');
+        await waitScreen('garage', 5000);
+        await press('Digit2', '2');
+        await waitScreen('race', 5000);
+        console.log(`round ${round}: standings, garage upgrade picked, next round started`);
+      }
+    }
+    mkdirSync(join(root, 'out'), { recursive: true });
+    if (cup) {
+      await waitScreen('result', 5000);
+      console.log('cup: final standings shown');
+      await capture(join(root, 'out', 'flow-cup.jpg'));
+      await press('Enter', 'Enter');
+      await waitScreen('menu', 5000);
+      await press('Tab', 'Tab');
+      await press('Tab', 'Tab');
+    } else await press('Tab', 'Tab');
+    await press('ArrowRight', 'ArrowRight');
+    await press('Enter', 'Enter');
+    await waitScreen('result', 90000);
+    console.log('time trial: finished, result shown');
+    await capture(join(root, 'out', 'flow-trial.jpg'));
+  } else if (argv.includes('--play')) {
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/index.html?seed=5` });
     await wait(2500);
     await key('Enter', 'Enter', 'keyDown');

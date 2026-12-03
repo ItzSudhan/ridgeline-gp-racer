@@ -66,6 +66,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; col
 .callout.small { font-size: 30px; }
 #hud-drift { position: absolute; left: 50%; top: 88px; transform: translateX(-50%) skewX(-8deg); font-weight: 900; font-style: italic; font-size: 44px; color: var(--gold); text-shadow: 0 3px 0 #000, 0 0 18px rgba(255, 200, 40, 0.6); white-space: nowrap; }
 
+#hud-pause { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 20px 40px; text-align: center; }
+#hud-pause .big { font-size: 80px; }
+
 /* countdown lights */
 #hud-lights { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); padding: 14px 20px; display: flex; gap: 14px; align-items: center; }
 #hud-lights .lamp { width: 58px; height: 58px; border-radius: 50%; background: #2a0909; border: 4px solid #111; }

@@ -20,6 +20,9 @@ const params = new URLSearchParams(window.location.search);
 const shot = params.get('shot');
 const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
 const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() * 1e9);
+// test hooks for the headless flow test: ?speed=N runs the clock N times faster, ?auto=1 lets the autopilot drive
+const timeScale = Math.max(1, Math.min(30, Number(params.get('speed') ?? 1) || 1));
+const autoDrive = params.get('auto') === '1';
 
 const { renderer, camera } = createRenderer(document.getElementById('view'));
 const speedLines = createSpeedLines(document.getElementById('fx'));
@@ -51,6 +54,7 @@ function runGame() {
   function setSession(opts) {
     if (session) session.dispose();
     session = createRaceSession(ctx, opts);
+    if (autoDrive) session.race.player.autopilot = true;
   }
 
   function attract() {
@@ -109,9 +113,9 @@ function runGame() {
     if (screen === 'menu') { menus.key(code); if (screen === 'menu' && attractTrack !== menus.state.track) attract(); return; }
     if (screen === 'race') {
       if (code === 'KeyC') session.world.chase.cycle();
-      else if (code === 'Escape' || code === 'KeyP') paused = !paused;
+      else if (code === 'Escape' || code === 'KeyP') { paused = !paused; hud.setPaused(paused); }
       else if (code === 'KeyR') resetQueued = true;
-      else if (code === 'KeyQ' && paused) { paused = false; attract(); }
+      else if (code === 'KeyQ' && paused) { paused = false; hud.setPaused(false); attract(); }
       return;
     }
     if (code !== 'Enter' && code !== 'Space' && !(screen === 'garage' && /Digit[123]/.test(code))) return;
@@ -152,7 +156,7 @@ function runGame() {
     const controls = input.controls();
     if (resetQueued) { controls.reset = true; resetQueued = false; }
     if (session && !paused) {
-      accumulator += dt;
+      accumulator += dt * timeScale;
       const steering = screen === 'race' ? controls : { throttle: 0, brake: 0, steer: 0 };
       while (accumulator >= STEP) {
         session.step(steering);

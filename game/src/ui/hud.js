@@ -31,6 +31,7 @@ export function createHud(root) {
     <div id="hud-count" class="hidden"></div>
     <div id="hud-callouts"></div>
     <div id="hud-drift" class="hidden"></div>
+    <div id="hud-pause" class="panel hidden"><div class="big">PAUSED</div><div class="label">ESC RESUME · Q QUIT TO MENU · C CAMERA</div></div>
     <div id="hud-speedo"><canvas id="h-speedo" width="580" height="500"></canvas></div>
     <div id="hud-car" class="panel"></div>
     <div id="hud-controls">${CONTROLS.map(([k, v]) => `<span><kbd>${k}</kbd>${v}</span>`).join('')}</div>`;
@@ -184,5 +185,7 @@ export function createHud(root) {
     if (extra.cameraName) el.car.innerHTML = el.car.innerHTML.replace(/CAM \w+/, `CAM ${extra.cameraName}`);
   }
 
-  return { attach, update, callouts, show(v) { root.classList.toggle('hidden', !v); } };
+  function setPaused(v) { root.querySelector('#hud-pause').classList.toggle('hidden', !v); }
+
+  return { attach, update, callouts, setPaused, show(v) { root.classList.toggle('hidden', !v); } };
 }
