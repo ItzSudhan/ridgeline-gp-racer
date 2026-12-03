@@ -17,7 +17,7 @@ export function createSpeedLines(canvas) {
     const w = canvas.width;
     const h = canvas.height;
     g.clearRect(0, 0, w, h);
-    const k = Math.max(0, Math.min(1, (speed - 30) / 45)) + (nitro ? 0.35 : 0);
+    const k = Math.max(0, Math.min(1, (speed - 25) / 32)) + (nitro ? 0.35 : 0);
     if (k <= 0) return;
     const cx = w / 2;
     const vy = h * cy;
@@ -30,7 +30,7 @@ export function createSpeedLines(canvas) {
       const r1 = r0 + R * s.len * k;
       const ca = Math.cos(s.a);
       const sa = Math.sin(s.a);
-      const alpha = Math.min(0.55, k * 0.6) * (s.r - 0.2);
+      const alpha = Math.min(0.7, k * 0.75) * (s.r - 0.15);
       if (alpha <= 0) continue;
       g.strokeStyle = nitro ? `rgba(120,200,255,${alpha})` : draft > 0.5 ? `rgba(160,255,200,${alpha})` : `rgba(255,255,255,${alpha})`;
       g.lineWidth = 1.5 + k * 2.5 * s.len * 4;

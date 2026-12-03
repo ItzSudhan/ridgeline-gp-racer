@@ -4,15 +4,15 @@
 //
 // ?shot=cover|grid|select|results|standings&seed=N stages a scene for a screenshot instead
 // and sets window.__shotReady when it is drawn.
-import { SAVE_KEY, STEP } from './config.js';
-import { createRenderer } from './render/scene-setup.js';
-import { createSpeedLines } from './render/speed-lines.js';
-import { createHud } from './ui/hud.js';
-import { createMenus } from './ui/menus.js';
-import { createInput } from './input.js';
 import { createRaceSession } from './race-session.js';
 import { createChampionship, gridSlotFor, isChampionshipOver, scoreRound } from './championship.js';
 import { upgradeChoices } from './garage.js';
+import { createHud } from './ui/hud.js';
+import { createMenus } from './ui/menus.js';
+import { createInput } from './input.js';
+import { createRenderer } from './render/scene-setup.js';
+import { createSpeedLines } from './render/speed-lines.js';
+import { SAVE_KEY, STEP } from './config.js';
 import { stageShot } from './shots.js';
 
 const MAX_FRAME = 0.25;

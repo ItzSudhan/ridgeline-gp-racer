@@ -34,15 +34,20 @@ export function createCallouts(root, driftEl) {
     }
   }
 
-  function update(dt, drift) {
+  /** Ages the callouts by one simulation step. */
+  function tick(dt) {
     active = active.filter((c) => (c.life -= dt) > 0);
+  }
+
+  function update(dt, drift) {
+    tick(dt);
     root.innerHTML = active.map((c) => `<div><span class="callout ${STYLE[c.kind] ?? ''}">${c.text}</span></div>`).join('');
     if (drift && drift.active && drift.points > 30) {
       driftEl.classList.remove('hidden');
       driftEl.textContent = `DRIFT x${drift.chain}  +${Math.round(drift.points)}`;
     } else driftEl.classList.add('hidden');
   }
-  return { push, fromEvents, update };
+  return { push, fromEvents, tick, update };
 }
 
 function fmt(t) {

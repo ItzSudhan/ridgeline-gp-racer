@@ -27,7 +27,7 @@ export function createHud(root) {
     <div id="hud-tower" class="panel"><div class="tower-head">STANDINGS · GAP</div><div id="h-tower"></div></div>
     <div id="hud-map" class="panel"><div class="map-name" id="h-track"></div><canvas id="h-map"></canvas></div>
     <div id="hud-brake" class="panel hidden"></div>
-    <div id="hud-lights" class="panel hidden">${'<div class="lamp"></div>'.repeat(5)}</div>
+    <div id="hud-lights" class="panel hidden">${'<div class="lamp"></div>'.repeat(5)}<div id="h-countnum"></div></div>
     <div id="hud-count" class="hidden"></div>
     <div id="hud-callouts"></div>
     <div id="hud-drift" class="hidden"></div>
@@ -150,12 +150,16 @@ export function createHud(root) {
 
     // brake marker for the next corner
     const nc = race.phase === 'racing' ? nextCorner(race.sp, race.track.corners, p.car.s) : null;
-    if (nc && nc.toBrake < 190 && nc.toEntry > 0 && p.car.speed * KMH > nc.corner.speed * KMH * 1.05 - 10 && !p.finished) {
-      el.brake.classList.remove('hidden');
-      el.brake.classList.toggle('now', nc.toBrake <= 0);
+    if (nc && !p.finished) {
+      // always shows the next corner; turns red inside its brake zone
       const c = nc.corner;
+      const now = nc.toBrake <= 0 && p.car.speed > c.speed * 0.95;
+      el.brake.classList.remove('hidden');
+      el.brake.classList.toggle('now', now);
+      el.brake.classList.toggle('far', nc.toBrake > 160);
       const dist = Math.max(0, Math.round(nc.toBrake));
-      el.brake.innerHTML = `<span class="brake-word">${nc.toBrake <= 0 ? 'BRAKE NOW' : 'BRAKE IN'}</span><span class="brake-dist">${nc.toBrake <= 0 ? Math.round(nc.toEntry) + ' M' : dist + ' M'}</span><span class="brake-corner">T${c.number} ${c.name} · ${c.label} ${c.dir}<br>TAKE IT AT <span>${Math.round(c.speed * KMH)} KM/H</span></span>`;
+      const word = now ? 'BRAKE NOW' : nc.toBrake <= 0 ? 'TURN IN' : 'BRAKE IN';
+      el.brake.innerHTML = `<span class="brake-word">${word}</span><span class="brake-dist">${nc.toBrake <= 0 ? Math.round(nc.toEntry) : dist} M</span><span class="brake-corner">T${c.number} ${c.name} · ${c.label} ${c.dir}<br>TAKE IT AT <span>${Math.round(c.speed * KMH)} KM/H</span></span>`;
     } else el.brake.classList.add('hidden');
 
     // countdown
@@ -167,9 +171,10 @@ export function createHud(root) {
         l.classList.toggle('on', race.phase === 'countdown' && i < race.lights);
         l.classList.toggle('go', race.phase !== 'countdown');
       });
+      root.querySelector('#h-countnum').textContent = race.phase === 'countdown' ? (race.lights < 5 ? String(5 - race.lights) : '!') : 'GO!';
       el.count.innerHTML = race.phase === 'countdown'
-        ? `<b>${race.lights < 5 ? 5 - race.lights : 'READY'}</b><small>${race.lights} OF 5 LIGHTS · HOLD THROTTLE FOR A LAUNCH</small>`
-        : 'GO!';
+        ? `<small>${race.lights} OF 5 LIGHTS ON · HOLD THROTTLE FOR A PERFECT LAUNCH</small>`
+        : '<small>LIGHTS OUT · GO GO GO</small>';
     } else {
       el.lights.classList.add('hidden');
       el.count.classList.add('hidden');

@@ -2,20 +2,20 @@
 // (player input or rival AI, slipstream, rubber-banding, contacts, drift scoring), counts
 // laps across the finish line, calls the drama (overtakes, final lap, photo finish) and
 // produces the result table. Pure logic: the renderer and HUD only read it.
-import { COUNTDOWN_TIME, LIGHT_INTERVAL, RACE_LAPS } from './config.js';
 import { createCar, resetCar, stepCar } from './car-physics.js';
-import { carById, tunedSpec } from './car-catalog.js';
 import { createDriftState, updateDrift } from './drift-model.js';
 import { draftScale, updateSlipstream } from './slipstream.js';
-import { resolveContacts } from './collisions.js';
 import { aiControls, createBrain } from './rival-ai.js';
 import { rubberBand } from './rubber-band.js';
-import { updateLapTimer } from './lap-timer.js';
 import { computeStandings, recordMarkers } from './standings.js';
+import { updateLapTimer } from './lap-timer.js';
+import { resolveContacts } from './collisions.js';
 import { createGhost, finishGhostLap, recordGhost } from './ghost.js';
+import { carById, tunedSpec } from './car-catalog.js';
+import { playerDriver, RIVALS } from './drivers.js';
+import { COUNTDOWN_TIME, LIGHT_INTERVAL, RACE_LAPS } from './config.js';
 import { deltaS } from './track-spline.js';
 import { createRandom } from './random.js';
-import { playerDriver, RIVALS } from './drivers.js';
 
 const GRID_SPACING = 9;
 const GRID_LATERAL = 3.6;

@@ -51,8 +51,9 @@ function cover(ctx, seed) {
   // bring the nearest rival ahead alongside, so the pass happens into the corner
   const rival = race.order.find((e) => !e.isPlayer && e.dist > player.dist) ?? race.order.find((e) => !e.isPlayer);
   const gapBack = race.entries.filter((e) => !e.isPlayer && e !== rival).sort((a, b) => Math.abs(a.dist - player.dist) - Math.abs(b.dist - player.dist))[0];
-  place(sp, rival.car, player.car.s + 9, player.car.lateral > 0 ? -4.6 : 4.6, player.car.speed * 0.93);
-  rival.dist = player.dist + 9;
+  const ahead = Number(params.get('ahead') ?? 1.5);
+  place(sp, rival.car, player.car.s + ahead, player.car.lateral > 0 ? -4.6 : 4.6, player.car.speed * 0.9);
+  rival.dist = player.dist + ahead;
   if (gapBack) { place(sp, gapBack.car, player.car.s - 22, player.car.lateral, player.car.speed * 0.98); gapBack.dist = player.dist - 22; }
   rival.lastS = rival.car.s;
   if (gapBack) gapBack.lastS = gapBack.car.s;
@@ -73,7 +74,7 @@ function cover(ctx, seed) {
 
 function grid(ctx, seed) {
   const trackId = params.get('track') ?? 'vela';
-  const session = createRaceSession(ctx, { trackId, mode: 'race', carId: params.get('car') ?? 'vanta', seed, gridSlot: 5 });
+  const session = createRaceSession(ctx, { trackId, mode: 'race', carId: params.get('car') ?? 'vanta', seed, gridSlot: Number(params.get('slot') ?? 3) });
   session.world.chase.cycle();
   const lights = Number(params.get('lights') ?? 3);
   while (session.race.lights < lights) session.step({ ...IDLE, throttle: 1 });

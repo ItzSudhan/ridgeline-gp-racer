@@ -4,7 +4,7 @@
 import * as THREE from '../../vendor/three/three.module.min.js';
 
 export const CAMERA_VIEWS = [
-  { name: 'CHASE', back: 9.5, up: 3.4, look: 9, fov: 60 },
+  { name: 'CHASE', back: 8.2, up: 2.9, look: 10, fov: 60 },
   { name: 'HIGH', back: 15, up: 6.5, look: 14, fov: 58 },
   { name: 'BUMPER', back: -0.4, up: 1.05, look: 30, fov: 70 },
 ];
