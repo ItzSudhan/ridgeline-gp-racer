@@ -73,7 +73,7 @@ export function createMenus(root, actions) {
       const t = loadTrack(def.id);
       const card = document.createElement('div');
       card.className = 'card' + (def.id === state.track ? ' sel' : '');
-      card.appendChild(trackCanvas(t, 360, 170));
+      card.appendChild(trackCanvas(t, 360, 156));
       card.insertAdjacentHTML('beforeend', `<h3>${t.name.toUpperCase()}</h3><p>${t.tagline}</p><div class="facts"><b>${(t.spline.length / 1000).toFixed(2)} KM</b><b>${t.corners.length} CORNERS</b><b>${t.timeOfDay}</b></div>`);
       card.onclick = () => { state.track = def.id; select(); };
       tracksRow.appendChild(card);
@@ -82,7 +82,7 @@ export function createMenus(root, actions) {
     for (const car of CARS) {
       const card = document.createElement('div');
       card.className = 'card' + (car.id === state.car ? ' sel' : '');
-      card.appendChild(carCanvas(car, liveryFor(car.id), 360, 96));
+      card.appendChild(carCanvas(car, liveryFor(car.id), 360, 84));
       const bars = Object.entries(car.stats).map(([k, v]) => `<span>${k.toUpperCase()}</span><span class="bar"><i style="width:${v * 20}%"></i></span>`).join('');
       card.insertAdjacentHTML('beforeend', `<h3>${car.name} <small style="font-size:16px;color:#ffcc33">${car.role}</small></h3><div class="bars">${bars}</div>`);
       card.onclick = () => { state.car = car.id; select(); };

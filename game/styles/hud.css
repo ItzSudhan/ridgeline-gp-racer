@@ -75,7 +75,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; col
 #hud-lights .lamp.on { background: radial-gradient(circle at 40% 35%, #ff8a80, #ff1a1a 55%, #a00000); box-shadow: 0 0 26px #ff2a2a; }
 #hud-lights .lamp.go { background: radial-gradient(circle at 40% 35%, #b6ffc8, #22ff55 55%, #009a2a); box-shadow: 0 0 26px #22ff55; }
 #h-countnum { min-width: 70px; text-align: center; font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; color: #fff; }
-#hud-count { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-size: 76px; font-weight: 900; font-style: italic; text-shadow: 0 5px 0 rgba(0, 0, 0, 0.6); }
+#hud-count { position: absolute; left: 0; right: 0; bottom: 98px; text-align: center; font-size: 76px; font-weight: 900; font-style: italic; text-shadow: 0 5px 0 rgba(0, 0, 0, 0.6); }
 #hud-count small { display: inline-block; margin-top: 6px; padding: 4px 14px; border-radius: 6px; background: rgba(0, 0, 0, 0.6); font-size: 20px; letter-spacing: 0.16em; font-style: normal; color: var(--ink); text-shadow: none; }
 #hud-count b { display: block; }
 
@@ -86,11 +86,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; col
 #hud-controls kbd { font-family: inherit; color: #fff; background: rgba(255, 255, 255, 0.14); border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
 
 /* menus */
-#menu { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 26px 30px 40px; background: linear-gradient(180deg, rgba(6, 8, 16, 0.55), rgba(6, 8, 16, 0.82)); overflow: hidden; }
+#menu { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 14px 30px 20px; background: linear-gradient(180deg, rgba(6, 8, 16, 0.55), rgba(6, 8, 16, 0.82)); overflow: hidden; }
 .logo { font-size: 60px; font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: 0.9; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45); }
 .logo span { color: var(--hot); }
-.subtitle { font-size: 18px; font-weight: 800; letter-spacing: 0.3em; color: var(--dim); margin: 8px 0 14px; }
-.section-title { font-size: 34px; font-weight: 900; font-style: italic; margin: 8px 0 10px; }
+.subtitle { font-size: 18px; font-weight: 800; letter-spacing: 0.3em; color: var(--dim); margin: 4px 0 6px; }
+.section-title { font-size: 30px; font-weight: 900; font-style: italic; margin: 6px 0 6px; }
 .section-title span { color: var(--gold); }
 .row { display: flex; gap: 16px; justify-content: center; width: 100%; }
 .card { flex: 1; max-width: 390px; padding: 12px; border-radius: 14px; background: rgba(14, 16, 26, 0.86); border: 3px solid rgba(255, 255, 255, 0.12); cursor: pointer; }
@@ -103,8 +103,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; col
 .bars { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; align-items: center; font-size: 13px; font-weight: 900; letter-spacing: 0.1em; color: var(--dim); margin-top: 6px; }
 .bar { height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--hot), var(--gold)); }
-.modes { display: flex; gap: 12px; margin-top: 14px; }
-.btn { pointer-events: auto; cursor: pointer; font: inherit; font-size: 22px; font-weight: 900; font-style: italic; color: #fff; background: rgba(255, 255, 255, 0.1); border: 3px solid rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 10px 22px; }
+.modes { display: flex; gap: 12px; margin-top: 4px; }
+.btn { pointer-events: auto; cursor: pointer; font: inherit; font-size: 22px; font-weight: 900; font-style: italic; color: #fff; background: rgba(255, 255, 255, 0.1); border: 3px solid rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 7px 22px; }
 .btn.sel { background: var(--hot); border-color: #fff; }
 .hint { margin-top: 12px; font-size: 15px; font-weight: 800; color: var(--dim); letter-spacing: 0.08em; }
 

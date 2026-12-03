@@ -4,8 +4,8 @@
 function hex(n) { return '#' + n.toString(16).padStart(6, '0'); }
 
 export function drawCarSilhouette(g, body, livery, x0, y0, w, h) {
-  const scale = Math.min((w * 0.9) / 5.2, (h * 0.8) / 2.2);
-  const ground = y0 + h * 0.86;
+  const scale = Math.min((w * 0.92) / 5.4, (h * 0.9) / 1.75);
+  const ground = y0 + h * 0.9;
   const cx = x0 + w / 2;
   const L = body.length * scale;
   const H = body.height * scale;
