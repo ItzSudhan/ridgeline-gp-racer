@@ -9,6 +9,7 @@ import { TRACKS, loadTrack } from '../game/src/tracks/index.js';
 import { createRace, stepRace } from '../game/src/race-director.js';
 import { formatTime } from '../game/src/lap-timer.js';
 import { CARS } from '../game/src/car-catalog.js';
+import { ghostDelta } from '../game/src/ghost.js';
 
 const IDLE = { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false };
 
@@ -84,6 +85,15 @@ check('cars play differently (lap times on Saltcliff differ by car)', () => {
   const laps = CARS.map((c) => runRace('saltcliff', c.id, 2, 'trial').race.player.bestLap);
   console.log(`     ${CARS.map((c, i) => `${c.name} ${formatTime(laps[i])}`).join(' | ')}`);
   assert.equal(new Set(laps.map((l) => l.toFixed(2))).size, 3);
+});
+
+check('time trial keeps the best lap as a ghost with a live delta', () => {
+  const { race } = runRace('redmesa', 'lancer', 4, 'trial');
+  assert.ok(race.ghost.best, 'a ghost lap was kept');
+  assert.equal(race.ghost.bestTime, race.player.bestLap);
+  const half = race.ghost.best.samples[Math.floor(race.ghost.best.samples.length / 2)];
+  const d = ghostDelta(race.ghost, half[3], Math.floor(race.ghost.best.samples.length / 2) * 0.05 + 0.5);
+  assert.ok(Math.abs(d - 0.5) < 0.06, `delta half a second behind reads ${d}`);
 });
 
 if (failures > 0) {

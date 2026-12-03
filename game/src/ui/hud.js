@@ -4,6 +4,7 @@
 import { KMH } from '../config.js';
 import { formatGap, formatTime } from '../lap-timer.js';
 import { nextCorner } from '../brake-zones.js';
+import { ghostDelta } from '../ghost.js';
 import { createMinimap } from './minimap.js';
 import { createCallouts } from './callouts.js';
 
@@ -20,7 +21,7 @@ export function createHud(root) {
       <div class="panel stat"><div class="label">LAP</div><div class="big" id="h-lap">1<small>/3</small></div></div>
     </div>
     <div id="hud-timing" class="panel">
-      <span class="t-label">RACE</span><span id="h-race">0:00.000</span>
+      <span class="t-label" id="h-race-label">RACE</span><span id="h-race">0:00.000</span>
       <span class="t-label">LAP</span><span id="h-cur">0:00.000</span>
       <span class="t-label">BEST LAP</span><span id="h-best" class="best">-:--.---</span>
     </div>
@@ -43,6 +44,7 @@ export function createHud(root) {
     towerBox: $('#hud-tower'),
   };
   const callouts = createCallouts($('#hud-callouts'), $('#hud-drift'));
+  const raceLabel = $('#h-race-label');
   let minimap = null;
   let lastTower = '';
 
@@ -136,7 +138,15 @@ export function createHud(root) {
     const solo = race.mode === 'trial';
     el.pos.innerHTML = solo ? `—` : `${p.position}<small>/${race.entries.length}</small>`;
     el.lap.innerHTML = `${Math.min(p.lap, race.laps)}<small>/${race.laps}</small>`;
-    el.race.textContent = formatTime(race.clock);
+    const delta = solo && race.ghost && race.phase === 'racing' ? ghostDelta(race.ghost, p.dist - (p.lap - 1) * race.sp.length, race.clock - p.lapStart) : null;
+    raceLabel.textContent = solo ? 'GHOST' : 'RACE';
+    if (solo) {
+      el.race.textContent = delta === null ? 'NO GHOST YET' : `${delta <= 0 ? '−' : '+'}${Math.abs(delta).toFixed(3)}`;
+      el.race.style.color = delta === null ? '' : delta <= 0 ? '#2bff6a' : '#ff5a4f';
+    } else {
+      el.race.textContent = formatTime(race.clock);
+      el.race.style.color = '';
+    }
     el.cur.textContent = formatTime(race.phase === 'countdown' ? 0 : race.clock - p.lapStart);
     el.best.textContent = formatTime(solo && race.ghost && race.ghost.bestTime !== null ? race.ghost.bestTime : p.bestLap);
 

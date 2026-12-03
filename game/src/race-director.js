@@ -136,7 +136,7 @@ export function stepRace(race, playerControls, dt) {
     e.lastS = e.car.s;
     recordMarkers(e, race.clock);
     if (e.finished) continue;
-    if (e.isPlayer && race.ghost) recordGhost(race.ghost, e.car, race.clock - e.lapStart);
+    if (e.isPlayer && race.ghost) recordGhost(race.ghost, e.car, race.clock - e.lapStart, e.dist - (e.lap - 1) * sp.length);
     const done = updateLapTimer(e, sp.length, race.clock);
     if (done) {
       if (e.isPlayer && race.ghost) finishGhostLap(race.ghost, done.time);

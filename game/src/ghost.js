@@ -8,9 +8,9 @@ export function createGhost(saved = null) {
 }
 
 /** Adds a sample of the car to the lap being recorded. */
-export function recordGhost(ghost, car, lapElapsed) {
+export function recordGhost(ghost, car, lapElapsed, lapDist) {
   if (lapElapsed >= ghost.recordClock) {
-    ghost.recording.push([car.x, car.z, car.h]);
+    ghost.recording.push([car.x, car.z, car.h, lapDist]);
     ghost.recordClock = ghost.recording.length * INTERVAL;
   }
 }
@@ -23,6 +23,21 @@ export function finishGhostLap(ghost, lapTime) {
   }
   ghost.recording = [];
   ghost.recordClock = 0;
+}
+
+/** Seconds ahead (negative) or behind (positive) the ghost at this point of the lap, or null. */
+export function ghostDelta(ghost, lapDist, lapElapsed) {
+  if (!ghost.best || lapDist < 5) return null;
+  const samples = ghost.best.samples;
+  if (samples[0].length < 4) return null;
+  let lo = 0;
+  let hi = samples.length - 1;
+  if (samples[hi][3] < lapDist) return null;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (samples[mid][3] < lapDist) lo = mid + 1; else hi = mid;
+  }
+  return lapElapsed - lo * INTERVAL;
 }
 
 /** The ghost car's pose at a moment of the lap, or null without a best lap. */
