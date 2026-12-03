@@ -117,17 +117,21 @@ export function createHud(root) {
     // boost and draft bars on the left
     const bx = 12, by = 150, bh = 300;
     g.fillStyle = 'rgba(10,12,20,0.78)';
-    g.fillRect(bx - 8, by - 40, 108, bh + 52);
+    g.fillRect(bx - 8, by - 12, 108, bh + 24);
     for (const [i, label, v, col] of [[0, 'BOOST', car.boost, car.nitro ? '#7ad0ff' : '#ffcc33'], [1, 'DRAFT', draft, '#2bff6a']]) {
       const x = bx + 6 + i * 50;
       g.fillStyle = 'rgba(255,255,255,0.14)';
       g.fillRect(x, by, 28, bh);
       g.fillStyle = col;
       g.fillRect(x, by + bh * (1 - v), 28, bh * v);
+      // the label runs up the bar so the two never collide
       g.save();
-      g.translate(x + 14, by - 18);
+      g.translate(x + 14, by + bh / 2);
+      g.rotate(-Math.PI / 2);
+      g.fillStyle = '#111';
+      g.font = '900 22px system-ui, sans-serif';
+      g.fillText(label, 1, 2);
       g.fillStyle = '#fff';
-      g.font = '900 15px system-ui, sans-serif';
       g.fillText(label, 0, 0);
       g.restore();
     }
