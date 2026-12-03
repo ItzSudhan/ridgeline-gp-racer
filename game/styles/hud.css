@@ -123,5 +123,8 @@ table.results th { text-align: left; font-size: 13px; letter-spacing: 0.14em; co
 table.results td { padding: 4px 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 table.results tr.me td { background: rgba(255, 59, 48, 0.85); color: #fff; }
 table.results td.best { color: var(--gold); }
+table.results td.style { font-size: 13px; letter-spacing: 0.08em; color: var(--cyan); }
+table.results tr.me td.style { color: #fff; }
 table.results tr.me td.best { color: #fff3b0; }
 .pts { color: var(--cyan); }
+.chip-stat { background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 204, 51, 0.5); border-radius: 8px; padding: 6px 12px; font-style: italic; }

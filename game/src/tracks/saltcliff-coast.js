@@ -11,7 +11,7 @@ export const SALTCLIFF_COAST = {
     [170, 175], [110, 140], [90, 70], [30, 20], [-60, 10], [-160, 40], [-230, 10], [-300, -40],
     [-380, 0], [-400, 110], [-360, 210], [-250, 270],
   ],
-  cornerNames: ['LIGHTHOUSE', 'GULL ESSES', 'TIDE KINK', 'QUARRY', 'CAPE SWEEP'],
+  cornerNames: ['LIGHTHOUSE', 'GULL ESSES', 'GULL EXIT', 'TIDE KINK', 'QUARRY', 'VILLA', 'OLIVE BEND', 'SMUGGLER', 'CAPE SWEEP'],
   palette: {
     skyTop: 0x2b2a6b, skyMid: 0xf06a4a, skyLow: 0xffc27a, fog: 0xf3a071,
     sun: 0xffe2a8, sunDir: [-0.2, 0.12, 1], ambient: 0x8a6a8a,

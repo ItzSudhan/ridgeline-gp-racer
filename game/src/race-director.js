@@ -69,6 +69,7 @@ export function createRace(opts) {
     ghost: opts.mode === 'trial' ? createGhost(opts.savedGhost ?? null) : null,
     lastPlayerPos: player.position,
     finalLapCalled: false,
+    stats: { topSpeed: 0, overtakes: 0, scrapes: 0 },
   };
 }
 
@@ -154,7 +155,12 @@ export function stepRace(race, playerControls, dt) {
   }
 
   race.order = computeStandings(race.entries, race.clock);
+  if (!player.finished) {
+    race.stats.topSpeed = Math.max(race.stats.topSpeed, player.car.speed);
+    if (race.events.some((ev) => ev.type === 'scrape' && ev.id === player.id)) race.stats.scrapes += 1;
+  }
   if (race.mode !== 'trial' && !player.finished) {
+    if (player.position < race.lastPlayerPos) race.stats.overtakes += 1;
     if (player.position < race.lastPlayerPos) emit(race, 'overtake', { position: player.position, passed: race.order[player.position].driver.short });
     else if (player.position > race.lastPlayerPos) emit(race, 'lost-position', { position: player.position, by: race.order[player.position - 2].driver.short });
   }
@@ -183,7 +189,7 @@ export function finishRace(race) {
   race.phase = 'finished';
   const winner = race.order[0];
   race.results = race.order.map((e) => ({
-    id: e.id, name: e.driver.name, short: e.driver.short, car: carById(e.driver.car).name,
+    id: e.id, name: e.driver.name, short: e.driver.short, car: carById(e.driver.car).name, style: e.driver.personality,
     position: e.position, time: e.finishTime, gap: e.finishTime - winner.finishTime,
     bestLap: e.bestLap, lapTimes: [...e.lapTimes], isPlayer: e.isPlayer, livery: e.driver.livery,
   }));

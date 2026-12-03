@@ -110,12 +110,24 @@ export function createMenus(root, actions) {
     const podium = [res[1], res[0], res[2]].filter(Boolean);
     const cls = (r) => `p${r.position}`;
     const best = Math.min(...res.map((r) => r.bestLap ?? Infinity));
-    const rows = res.map((r) => `<tr class="${r.isPlayer ? 'me' : ''}"><td><b>P${r.position}</b></td><td>${r.isPlayer ? 'YOU' : r.name.toUpperCase()}</td><td>${r.car}</td>${[0, 1, 2].map((k) => `<td>${formatTime(r.lapTimes[k])}</td>`).join('')}<td class="${r.bestLap === best ? 'best' : ''}">${formatTime(r.bestLap)}${r.bestLap === best ? ' ★' : ''}</td><td>${r.position === 1 ? formatTime(r.time) : '+' + r.gap.toFixed(3)}</td>${opts.points ? `<td class="pts">+${POINTS_TABLE[r.position - 1]}</td>` : ''}</tr>`).join('');
+    const me = res.find((r) => r.isPlayer);
+    const close = res[1] ? res[1].gap : Infinity;
+    const headline = me.position === 1
+      ? (close < 1 ? `VICTORY BY ${close.toFixed(3)} S!` : 'VICTORY!')
+      : close < 1 ? `PHOTO FINISH · P1 BY ${close.toFixed(3)} S` : `P${me.position} · ${me.gap.toFixed(3)} S OFF THE WIN`;
+    const rows = res.map((r) => `<tr class="${r.isPlayer ? 'me' : ''}"><td><b>P${r.position}</b></td><td>${r.isPlayer ? 'YOU' : r.name.toUpperCase()}</td><td>${r.car}</td><td class="style">${r.style}</td>${[0, 1, 2].map((k) => `<td>${formatTime(r.lapTimes[k])}</td>`).join('')}<td class="${r.bestLap === best ? 'best' : ''}">${formatTime(r.bestLap)}${r.bestLap === best ? ' ★' : ''}</td><td>${r.position === 1 ? formatTime(r.time) : '+' + r.gap.toFixed(3)}</td>${opts.points ? `<td class="pts">+${POINTS_TABLE[r.position - 1]}</td>` : ''}</tr>`).join('');
     show(`
       <div class="panel result-card">
-        <div class="section-title" style="text-align:center">RACE RESULT · <span>${race.track.name.toUpperCase()}</span></div>
+        <div class="section-title" style="text-align:center">RACE RESULT · <span>${race.track.name.toUpperCase()}</span> · ${race.laps} LAPS</div>
+        <div style="text-align:center"><span class="callout gold">${headline}</span></div>
         <div class="podium">${podium.map((r) => `<div class="step ${cls(r)}"><div class="p">P${r.position}</div><div class="n">${r.isPlayer ? 'YOU' : r.short}</div><div class="t">${formatTime(r.time)}</div><div class="t">BEST ${formatTime(r.bestLap)}</div></div>`).join('')}</div>
-        <table class="results"><tr><th>POS</th><th>DRIVER</th><th>CAR</th><th>LAP 1</th><th>LAP 2</th><th>LAP 3</th><th>BEST LAP</th><th>TIME</th>${opts.points ? '<th>PTS</th>' : ''}</tr>${rows}</table>
+        <table class="results"><tr><th>POS</th><th>DRIVER</th><th>CAR</th><th>STYLE</th><th>LAP 1</th><th>LAP 2</th><th>LAP 3</th><th>BEST LAP</th><th>TIME</th>${opts.points ? '<th>PTS</th>' : ''}</tr>${rows}</table>
+        <div class="facts" style="justify-content:center;margin-top:10px;display:flex;gap:10px;font-size:18px;font-weight:900">
+          <b class="chip-stat">TOP SPEED ${Math.round(race.stats.topSpeed * 3.6)} KM/H</b>
+          <b class="chip-stat">OVERTAKES ${race.stats.overtakes}</b>
+          <b class="chip-stat">DRIFT POINTS ${race.player.drift.total.toLocaleString('en-US')}</b>
+          <b class="chip-stat">FASTEST LAP ${res.find((r) => r.bestLap === best).short} ${formatTime(best)}</b>
+        </div>
         <div class="hint" style="text-align:center">ENTER ${opts.next ?? 'TO CONTINUE'}</div>
       </div>`);
   }

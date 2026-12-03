@@ -11,7 +11,7 @@ export const VELA_NIGHT_CIRCUIT = {
     [160, 95], [270, 110], [300, 160], [290, 250], [240, 280], [60, 282], [-120, 280], [-200, 250],
     [-215, 180], [-180, 120], [-230, 60], [-280, 20], [-290, -120], [-260, -200], [-180, -222],
   ],
-  cornerNames: ['DOCK GATE', 'TOWER', 'ARCADE CHICANE', 'NEON TURN', 'BOULEVARD', 'METRO', 'CANAL'],
+  cornerNames: ['DOCK GATE', 'TOWER', 'ARCADE CHICANE', 'NEON TURN', 'BOULEVARD', 'METRO', 'CANAL', 'LANTERN', 'PAGODA', 'HARBOUR SWEEP'],
   palette: {
     skyTop: 0x05040f, skyMid: 0x1b1240, skyLow: 0x4a1d6b, fog: 0x1a1236,
     sun: 0x9aa8ff, sunDir: [0.3, 0.6, -0.4], ambient: 0x4a3f7a,

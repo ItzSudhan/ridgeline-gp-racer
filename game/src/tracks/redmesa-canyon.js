@@ -1,5 +1,5 @@
 // Redmesa Canyon: a fast desert run under red mesas. Flowing high-speed sweepers, one
-// brutal Rattler hairpin and a long canyon straight made for slipstreaming.
+// brutal Devil Elbow hairpin and a long canyon straight made for slipstreaming.
 
 export const REDMESA_CANYON = {
   id: 'redmesa',
@@ -11,7 +11,7 @@ export const REDMESA_CANYON = {
     [330, 200], [320, 320], [180, 370], [20, 330], [-60, 240], [-160, 250], [-280, 300], [-380, 220],
     [-360, 80], [-250, 20], [-300, -100], [-330, -230], [-200, -320],
   ],
-  cornerNames: ['MESA ONE', 'RATTLER', 'DUST BOWL', 'COYOTE', 'ARCH', 'DRY WASH', 'BUTTE', 'SIDEWINDER'],
+  cornerNames: ['MESA ONE', 'RATTLER', 'DUST BOWL', 'COYOTE', 'ARCH', 'DRY WASH', 'BUTTE', 'SIDEWINDER', 'HOODOO', 'SALT FLAT', 'VULTURE', 'RIMROCK', 'GULCH', 'DEVIL ELBOW', 'SUNDOWN'],
   palette: {
     skyTop: 0x2f7fd6, skyMid: 0x8cc4ee, skyLow: 0xf3d9b0, fog: 0xe9c99a,
     sun: 0xfff3dc, sunDir: [0.5, 0.8, 0.3], ambient: 0xb08a6a,

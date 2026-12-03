@@ -16,7 +16,7 @@ export function loadTrack(id) {
   const def = TRACKS.find((t) => t.id === id) ?? TRACKS[0];
   const spline = buildTrackSpline(def.points);
   const corners = findCorners(spline);
-  corners.forEach((c, i) => { c.name = def.cornerNames[i % def.cornerNames.length]; });
+  corners.forEach((c, i) => { c.name = def.cornerNames[i] ?? `TURN ${i + 1}`; });
   const track = { ...def, spline, corners };
   cache.set(def.id, track);
   return track;
