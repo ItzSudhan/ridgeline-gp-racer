@@ -12,6 +12,7 @@ import { createMenus } from './ui/menus.js';
 import { createInput } from './input.js';
 import { createRenderer } from './render/scene-setup.js';
 import { createSpeedLines } from './render/speed-lines.js';
+import { createEngineSound } from './audio/engine-sound.js';
 import { SAVE_KEY, STEP } from './config.js';
 import { stageShot } from './shots.js';
 
@@ -43,6 +44,7 @@ else runGame();
 
 function runGame() {
   const input = createInput();
+  const sound = createEngineSound();
   const save = loadSave();
   let session = null;
   let screen = 'menu';
@@ -110,6 +112,8 @@ function runGame() {
   }
 
   function handlePress(code) {
+    sound.start();
+    if (code === 'KeyM') { hud.callouts.push(sound.toggleMute() ? 'SOUND OFF' : 'SOUND ON', 'info', 1); return; }
     if (screen === 'menu') { menus.key(code); if (screen === 'menu' && attractTrack !== menus.state.track) attract(); return; }
     if (screen === 'race') {
       if (code === 'KeyC') session.world.chase.cycle();
@@ -158,14 +162,17 @@ function runGame() {
     if (session && !paused) {
       accumulator += dt * timeScale;
       const steering = screen === 'race' ? controls : { throttle: 0, brake: 0, steer: 0 };
+      const heard = [];
       while (accumulator >= STEP) {
-        session.step(steering);
+        for (const ev of session.step(steering)) heard.push(ev);
         steering.reset = false;
         accumulator -= STEP;
       }
+      sound.update(session.race.player.car, heard, screen === 'race');
       if (screen === 'race' && session.race.phase === 'finished') raceOver();
       if (screen === 'menu' && session.race.phase === 'finished') { attractTrack = null; attract(); }
     }
+    if (session && paused) sound.update(session.race.player.car, [], false);
     if (session) {
       if (screen === 'race') session.frame(controls, dt);
       else { speedLines.draw(0, false, 0, dt); session.world.draw(); }

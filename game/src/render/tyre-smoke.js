@@ -26,7 +26,7 @@ export function createTyreSmoke(scene, tint = 0xf0f0f0) {
     p.vy = 0.8 + Math.random() * 0.8;
     p.max = 1.1 + strength * 0.9;
     p.life = p.max;
-    p.size = 1.8 + strength * 2.4;
+    p.size = 2.2 + strength * 2.8;
     p.sprite.visible = true;
   }
 

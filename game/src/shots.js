@@ -57,6 +57,9 @@ function cover(ctx, seed) {
   if (gapBack) { place(sp, gapBack.car, player.car.s - 22, player.car.lateral, player.car.speed * 0.98); gapBack.dist = player.dist - 22; }
   rival.lastS = rival.car.s;
   if (gapBack) gapBack.lastS = gapBack.car.s;
+  // the moved cars share the player's timing history, so the tower's gaps stay true to their new places
+  rival.markers = player.markers.slice();
+  if (gapBack) gapBack.markers = player.markers.slice(0, Math.max(0, player.markers.length - 1));
   // turn in with the handbrake: the drift that follows is the player's own physics
   player.autopilot = false;
   const steps = Number(params.get('steps') ?? 60);

@@ -10,7 +10,7 @@ import { createCallouts } from './callouts.js';
 function hex(n) { return '#' + n.toString(16).padStart(6, '0'); }
 
 const CONTROLS = [
-  ['W/S ↑↓', 'THROTTLE · BRAKE'], ['A/D ←→', 'STEER'], ['SPACE', 'HANDBRAKE DRIFT'], ['SHIFT', 'BOOST'], ['C', 'CAMERA'], ['R', 'RESET'], ['ESC', 'PAUSE'],
+  ['W/S ↑↓', 'THROTTLE · BRAKE'], ['A/D ←→', 'STEER'], ['SPACE', 'HANDBRAKE DRIFT'], ['SHIFT', 'BOOST'], ['C', 'CAMERA'], ['R', 'RESET'], ['M', 'SOUND'], ['ESC', 'PAUSE'],
 ];
 
 export function createHud(root) {
