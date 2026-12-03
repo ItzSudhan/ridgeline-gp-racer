@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+  { "name": "1-race-cover.jpg", "query": "?shot=cover&seed=3&corner=1" },
+  { "name": "2-starting-grid.jpg", "query": "?shot=grid&seed=3" },
+  { "name": "3-track-select.jpg", "query": "?shot=select&seed=3" },
+  { "name": "4-race-result.jpg", "query": "?shot=results&seed=3" }
 ]
